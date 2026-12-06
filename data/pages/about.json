@@ -1,0 +1,55 @@
+{
+  "title": "About Us",
+  "description": "The story of Magnolia by the Beach, a sea-facing family resort in Malgund, Ganpatipule.",
+  "sections": [
+    {
+      "type": "banner",
+      "heading": "About Us",
+      "subheading": "A peaceful coastal escape on the Konkan coast",
+      "image": "images/hero.jpg"
+    },
+    {
+      "type": "text_image",
+      "heading": "Our Story",
+      "text": "Welcome to **Magnolia by the beach**, your peaceful coastal escape in the heart of Ganpatipule.\n\nNestled along the serene shores of Gaiwadi-Malgund Beach, our resort blends authentic Konkani hospitality with the relaxing rhythms of the sea. Wake up to the sound of the waves, spend your afternoons under the palms and end the day with a golden sunset.",
+      "image": "images/about.jpg",
+      "image_position": "right",
+      "button_label": "Book Your Stay",
+      "button_link": "index.html#contact"
+    },
+    {
+      "type": "stats",
+      "heading": "Magnolia in Numbers",
+      "items": [
+        { "icon": "bed", "number": "10", "label": "Sea-facing rooms" },
+        { "icon": "guests", "number": "3000+", "label": "Happy guests" },
+        { "icon": "star", "number": "321+", "label": "5 star reviews" },
+        { "icon": "calendar", "number": "4+", "label": "Years of hospitality" }
+      ]
+    },
+    {
+      "type": "text_image",
+      "heading": "Home-Cooked Konkani Food",
+      "text": "Our kitchen serves fresh, home-style Konkani vegetarian and non-vegetarian dishes, made with locally sourced ingredients and plenty of love.",
+      "image": "images/cuisine.jpg",
+      "image_position": "left",
+      "button_label": "",
+      "button_link": ""
+    },
+    {
+      "type": "checklist",
+      "heading": "What Our Guests Love",
+      "items": [
+        "Rooms just steps from the beach",
+        "Private balconies with sea views",
+        "Warm, family-run hospitality",
+        "Easy access to Ganpatipule temple and nearby forts"
+      ]
+    },
+    {
+      "type": "contact",
+      "heading": "Find Us",
+      "show_map": true
+    }
+  ]
+}

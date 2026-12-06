@@ -1,0 +1,46 @@
+{
+  "name": "Magnolia",
+  "tagline": "By the beach",
+  "logo": "",
+  "seo_description": "Magnolia by the Beach – a peaceful sea-facing resort on Gaiwadi-Malgund Beach, Ganpatipule. Relax, unwind and rejuvenate on the Konkan coast.",
+  "book_button": {
+    "label": "Book Now",
+    "link": "https://wa.me/919405600466?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Magnolia%20by%20the%20Beach"
+  },
+  "menu": [
+    { "label": "Home", "link": "index.html", "show": true },
+    { "label": "About Us", "link": "page.html?p=about", "show": true },
+    {
+      "label": "Rooms",
+      "link": "index.html#rooms",
+      "show": true,
+      "children": [
+        { "label": "Sea View Double Deluxe", "link": "index.html#rooms" },
+        { "label": "Sea View Family Room", "link": "index.html#rooms" },
+        { "label": "Sea View Queen Room", "link": "index.html#rooms" }
+      ]
+    },
+    { "label": "Experience", "link": "index.html#experience", "show": true },
+    { "label": "Sightseeing", "link": "index.html#sightseeing", "show": true },
+    { "label": "Events", "link": "page.html?p=events", "show": true },
+    { "label": "Contact", "link": "index.html#contact", "show": true }
+  ],
+  "contact": {
+    "phones": ["+91 94056 00466", "+91 83086 13663"],
+    "whatsapp_number": "919405600466",
+    "whatsapp_message": "Hi, I'd like to know more about staying at Magnolia by the Beach",
+    "email": "",
+    "address": "Sr No. 123/2, Jaigad Road, Near Chandika Devi Mandir, Gaywadi Beach, Malgund, Ganpatipule, Maharashtra 415615",
+    "map_link": "https://www.google.com/maps/search/?api=1&query=Magnolia+by+the+beach+Malgund+Ganpatipule",
+    "floating_whatsapp": true
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/magnoliabythebeach/",
+    "instagram_handle": "@magnoliabythebeach",
+    "facebook": ""
+  },
+  "footer": {
+    "thank_you": "Thank You!",
+    "message": "We look forward to welcoming your guests to Magnolia By The Beach."
+  }
+}

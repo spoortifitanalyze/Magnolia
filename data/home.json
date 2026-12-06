@@ -1,0 +1,80 @@
+{
+  "title": "Your Coastal Escape",
+  "hero": {
+    "show": true,
+    "title": "Your Coastal Escape",
+    "subtitle": "At Magnolia by the Beach",
+    "taglines": ["Relax", "Unwind", "Rejuvenate"],
+    "button_label": "Book Your Stay",
+    "button_link": "#contact",
+    "image": "images/hero.jpg"
+  },
+  "about": {
+    "show": true,
+    "heading": "About Us",
+    "text": "Welcome to Magnolia by the beach, your peaceful coastal escape in the heart of Ganpatipule. Nestled along the serene shores of Gaiwadi-Malgund Beach, our resort blends authentic Konkani hospitality with the relaxing rhythms of the sea.",
+    "button_label": "Know More",
+    "button_link": "page.html?p=about",
+    "image": "images/about.jpg",
+    "stats": [
+      { "icon": "bed", "number": "10", "label": "Sea-facing rooms" },
+      { "icon": "guests", "number": "3000+", "label": "Guests" },
+      { "icon": "star", "number": "321+", "label": "5 star Reviews" },
+      { "icon": "calendar", "number": "4+", "label": "Years" }
+    ]
+  },
+  "rooms": {
+    "show": true,
+    "heading": "Our Rooms",
+    "items": [
+      {
+        "name": "Sea View Double Deluxe",
+        "description": "Air conditioning, private balcony, Wi-Fi, & more",
+        "image": "images/room-double-deluxe.jpg",
+        "price": ""
+      },
+      {
+        "name": "Sea View Family Room",
+        "description": "Spacious comfort for 3–4 guests",
+        "image": "images/room-family.jpg",
+        "price": ""
+      },
+      {
+        "name": "Sea View Queen Room",
+        "description": "A cozy retreat for 2",
+        "image": "images/room-queen.jpg",
+        "price": ""
+      }
+    ]
+  },
+  "experience": {
+    "show": true,
+    "heading": "Beach & Experience",
+    "text": "Feel the fresh sea breeze, witness stunning sunsets and explore the natural beauty of Malgund Beach and surrounding attractions.",
+    "button_label": "Explore More",
+    "button_link": "#sightseeing",
+    "image": "images/sunset.jpg",
+    "sightseeing_heading": "Nearby Sightseeing",
+    "sightseeing": [
+      "Guhagar Sightseeing",
+      "Ratnagiri Sightseeing",
+      "Jaigad Fort, Light House",
+      "Konkan Temples & Beaches"
+    ]
+  },
+  "cuisine": {
+    "show": true,
+    "heading": "Authentic Konkani Cuisine",
+    "text": "Enjoy delicious home-cooked Konkani veg and Non-veg dishes made with fresh, locally sourced ingredients.",
+    "button_label": "Dine with Us",
+    "button_link": "#contact",
+    "image": "images/cuisine.jpg"
+  },
+  "contact": {
+    "show": true,
+    "heading": "Plan Your Stay Today!",
+    "whatsapp_label": "Chat on WhatsApp",
+    "follow_heading": "Follow Us"
+  },
+  "extra_sections": []
+}

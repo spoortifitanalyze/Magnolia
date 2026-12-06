@@ -1,0 +1,45 @@
+{
+  "title": "Events",
+  "description": "Celebrations, gatherings and seasonal events at Magnolia by the Beach.",
+  "sections": [
+    {
+      "type": "banner",
+      "heading": "Events",
+      "subheading": "Celebrate by the sea",
+      "image": "images/sunset.jpg"
+    },
+    {
+      "type": "events",
+      "heading": "Upcoming Events",
+      "intro": "Join us for special evenings on the beach. Call or WhatsApp us to reserve your spot.",
+      "show_past": true,
+      "items": [
+        {
+          "title": "New Year's Eve Beach Bonfire",
+          "date": "2026-12-31",
+          "time": "8:00 PM onwards",
+          "image": "images/sunset.jpg",
+          "description": "Ring in the new year with a bonfire on Malgund beach, live music and a special Konkani dinner.",
+          "link": "",
+          "link_label": ""
+        },
+        {
+          "title": "Konkani Food Festival",
+          "date": "2027-01-24",
+          "time": "12:30 PM – 3:00 PM",
+          "image": "images/cuisine.jpg",
+          "description": "A lunch of coastal favourites: prawn curry, solkadhi, fish fry and more.",
+          "link": "",
+          "link_label": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Planning a celebration?",
+      "text": "Birthdays, anniversaries and small family functions by the sea. Tell us what you have in mind.",
+      "button_label": "Chat on WhatsApp",
+      "button_link": "https://wa.me/919405600466"
+    }
+  ]
+}
