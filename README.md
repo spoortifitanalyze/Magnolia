@@ -39,7 +39,7 @@ Double-click **preview.bat** (Node.js must be installed). The site opens at http
 
 ### Option B: online, from anywhere (recommended once the site is live)
 1. Create a GitHub account and a repository (for example `magnolia`), then upload this folder to it.
-2. In `admin/config.yml`, change `repo: YOUR-GITHUB-USERNAME/magnolia` to your own username and repository name.
+2. In `admin/config.yml`, `repo:` is already set to `spoortifitanalyze/Magnolia`.
 3. Host the repository for free on **Netlify**, **Cloudflare Pages** or **GitHub Pages**. Each one rebuilds the site automatically when the repository changes.
 4. Open `https://your-site/admin/` → **Sign In Using Access Token**, and paste a GitHub
    *fine-grained personal access token* with **Contents: Read and write** permission for that repository.

@@ -7,7 +7,7 @@
 # ------------------------------------------------------------------
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/magnolia
+  repo: spoortifitanalyze/Magnolia
   branch: main
 
 media_folder: images/uploads
