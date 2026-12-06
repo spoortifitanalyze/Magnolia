@@ -8,26 +8,73 @@
     "link": "https://wa.me/919405600466?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Magnolia%20by%20the%20Beach"
   },
   "menu": [
-    { "label": "Home", "link": "index.html", "show": true },
-    { "label": "About Us", "link": "page.html?p=about", "show": true },
+    {
+      "label": "Home",
+      "link": "index.html",
+      "show": true,
+      "children": []
+    },
+    {
+      "label": "About Us",
+      "link": "page.html?p=about",
+      "show": true,
+      "children": []
+    },
     {
       "label": "Rooms",
       "link": "index.html#rooms",
       "show": true,
       "children": [
-        { "label": "Sea View Double Deluxe", "link": "index.html#rooms" },
-        { "label": "Sea View Family Room", "link": "index.html#rooms" },
-        { "label": "Sea View Queen Room", "link": "index.html#rooms" }
+        {
+          "label": "Sea View Cottage-Deluxe",
+          "link": "index.html#rooms"
+        },
+        {
+          "label": "Sea View Cottage-Family",
+          "link": "index.html#rooms"
+        },
+        {
+          "label": "Sea View  Queen Room",
+          "link": "index.html#rooms"
+        }
       ]
     },
-    { "label": "Experience", "link": "index.html#experience", "show": true },
-    { "label": "Sightseeing", "link": "index.html#sightseeing", "show": true },
-    { "label": "Gallery", "link": "index.html#gallery", "show": true },
-    { "label": "Events", "link": "page.html?p=events", "show": true },
-    { "label": "Contact", "link": "index.html#contact", "show": true }
+    {
+      "label": "Gallery",
+      "link": "index.html#gallery",
+      "show": true,
+      "children": []
+    },
+    {
+      "label": "Experience",
+      "link": "index.html#experience",
+      "show": true,
+      "children": []
+    },
+    {
+      "label": "Sightseeing",
+      "link": "index.html#sightseeing",
+      "show": true,
+      "children": []
+    },
+    {
+      "label": "Events",
+      "link": "page.html?p=events",
+      "show": true,
+      "children": []
+    },
+    {
+      "label": "Contact",
+      "link": "index.html#contact",
+      "show": true,
+      "children": []
+    }
   ],
   "contact": {
-    "phones": ["+91 94056 00466", "+91 83086 13663"],
+    "phones": [
+      "+91 94056 00466",
+      "+91 83086 13663"
+    ],
     "whatsapp_number": "919405600466",
     "whatsapp_message": "Hi, I'd like to know more about staying at Magnolia by the Beach",
     "email": "",
