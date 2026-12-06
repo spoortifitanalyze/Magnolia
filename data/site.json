@@ -22,6 +22,7 @@
     },
     { "label": "Experience", "link": "index.html#experience", "show": true },
     { "label": "Sightseeing", "link": "index.html#sightseeing", "show": true },
+    { "label": "Gallery", "link": "index.html#gallery", "show": true },
     { "label": "Events", "link": "page.html?p=events", "show": true },
     { "label": "Contact", "link": "index.html#contact", "show": true }
   ],

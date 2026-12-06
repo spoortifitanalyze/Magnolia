@@ -1,9 +1,8 @@
 # ------------------------------------------------------------------
 #  Magnolia by the Beach – admin panel settings
-#  Online editing: put the site in a GitHub repository and change
-#  "repo" below to  <your-github-username>/<repository-name>
-#  Local editing: open /admin in Chrome or Edge and choose
-#  "Work with Local Repository" (see README.md).
+#  Online: https://spoortifitanalyze.github.io/Magnolia/admin/
+#  Local:  open /admin in Chrome or Edge and choose
+#          "Work with Local Repository" (see README.md).
 # ------------------------------------------------------------------
 backend:
   name: github
@@ -12,6 +11,19 @@ backend:
 
 media_folder: images/uploads
 public_folder: /images/uploads
+
+# Photos are resized to HD (max 2560 px) and converted to WebP when uploaded,
+# so big phone photos stay sharp but load quickly.
+media_libraries:
+  default:
+    config:
+      max_file_size: 95000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2560
+          height: 2560
 
 collections:
   # ================================================================
@@ -39,7 +51,7 @@ collections:
             label_singular: menu item
             widget: list
             summary: "{{fields.label}}"
-            hint: "Links: index.html (home), index.html#rooms (a home section), page.html?p=events (a page from 'Pages'), or a full https:// address."
+            hint: "Links: index.html (home), index.html#gallery (a home section – the part after # is the section's 'Link name'), page.html?p=events (a page from 'Pages'), or a full https:// address."
             fields:
               - { name: label, label: Text, widget: string }
               - { name: link, label: Link, widget: string }
@@ -83,134 +95,212 @@ collections:
         file: data/home.json
         fields:
           - { name: title, label: Browser tab title, widget: string }
-          - name: hero
-            label: Top banner
-            widget: object
-            fields:
-              - { name: show, label: Show, widget: boolean, default: true }
-              - { name: title, label: Big script title, widget: string }
-              - { name: subtitle, label: Subtitle, widget: string, required: false }
-              - { name: taglines, label: Taglines (shown with dots between), widget: list, field: { name: tagline, label: Tagline, widget: string } }
-              - { name: button_label, label: Button text, widget: string, required: false }
-              - { name: button_link, label: Button link, widget: string, required: false }
-              - { name: image, label: Photo, widget: image }
-          - name: about
-            label: About section
-            widget: object
-            fields:
-              - { name: show, label: Show, widget: boolean, default: true }
-              - { name: heading, label: Heading, widget: string }
-              - { name: text, label: Text, widget: markdown }
-              - { name: button_label, label: Button text, widget: string, required: false }
-              - { name: button_link, label: Button link, widget: string, required: false }
-              - { name: image, label: Photo, widget: image }
-              - name: stats
-                label: Numbers
-                widget: list
-                summary: "{{fields.number}} {{fields.label}}"
-                fields:
-                  - &icon_field { name: icon, label: Icon, widget: select, options: [bed, guests, star, calendar, heart, sun, wave, food, wifi, car], default: star }
-                  - { name: number, label: Number, widget: string }
-                  - { name: label, label: Label, widget: string }
-          - name: rooms
-            label: Rooms
-            widget: object
-            fields:
-              - { name: show, label: Show, widget: boolean, default: true }
-              - { name: heading, label: Heading, widget: string }
-              - name: items
-                label: Rooms
-                label_singular: room
-                widget: list
-                summary: "{{fields.name}}"
-                fields:
-                  - { name: name, label: Room name, widget: string }
-                  - { name: description, label: Short description, widget: string }
-                  - { name: image, label: Photo, widget: image }
-                  - { name: price, label: Price (optional), widget: string, required: false }
-          - name: experience
-            label: Beach & Experience + Sightseeing
-            widget: object
-            fields:
-              - { name: show, label: Show, widget: boolean, default: true }
-              - { name: heading, label: Heading, widget: string }
-              - { name: text, label: Text, widget: markdown }
-              - { name: button_label, label: Button text, widget: string, required: false }
-              - { name: button_link, label: Button link, widget: string, required: false }
-              - { name: image, label: Photo, widget: image }
-              - { name: sightseeing_heading, label: Sightseeing heading, widget: string }
-              - { name: sightseeing, label: Sightseeing places, widget: list, field: { name: place, label: Place, widget: string } }
-          - name: cuisine
-            label: Cuisine
-            widget: object
-            fields:
-              - { name: show, label: Show, widget: boolean, default: true }
-              - { name: heading, label: Heading, widget: string }
-              - { name: text, label: Text, widget: markdown }
-              - { name: button_label, label: Button text, widget: string, required: false }
-              - { name: button_link, label: Button link, widget: string, required: false }
-              - { name: image, label: Photo, widget: image }
-          - name: contact
-            label: Plan your stay / Follow us
-            widget: object
-            hint: Phone numbers, WhatsApp and social links are edited in Site settings.
-            fields:
-              - { name: show, label: Show, widget: boolean, default: true }
-              - { name: heading, label: Heading, widget: string }
-              - { name: whatsapp_label, label: WhatsApp button text, widget: string }
-              - { name: follow_heading, label: Follow us heading, widget: string }
-          - name: extra_sections
-            label: Extra sections (added at the bottom of the home page)
+          - name: sections
+            label: Sections
             label_singular: section
             widget: list
-            required: false
+            hint: >-
+              Drag sections to reorder them. Click a section to edit or rename it (change its Heading).
+              Use the ⋮ / delete button to remove one, the "Show on website" switch to hide it without deleting,
+              and "Add section" to add a new one.
             types: &blocks
-              - name: banner
-                label: Page banner (big title + photo)
+              # ---------- home-page style sections ----------
+              - name: hero
+                label: Big top banner (script title + photo)
                 widget: object
-                summary: "Banner: {{fields.heading}}"
+                summary: "Top banner – {{fields.title}}"
                 fields:
+                  - &f_show { name: show, label: Show on website, widget: boolean, default: true }
+                  - &f_anchor { name: anchor, label: Link name (optional), widget: string, required: false, hint: "Short name without spaces, e.g. rooms. A menu link to index.html#rooms jumps to this section." }
+                  - { name: title, label: Big script title, widget: string }
+                  - { name: subtitle, label: Subtitle, widget: string, required: false }
+                  - { name: taglines, label: Taglines (shown with dots between), widget: list, required: false, field: { name: tagline, label: Tagline, widget: string } }
+                  - &f_btn_label { name: button_label, label: Button text, widget: string, required: false }
+                  - &f_btn_link { name: button_link, label: Button link, widget: string, required: false }
+                  - { name: image, label: Photo, widget: image }
+              - name: about
+                label: About (text + photo + numbers)
+                widget: object
+                summary: "About – {{fields.heading}}"
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - &f_heading { name: heading, label: Heading, widget: string, required: false }
+                  - { name: text, label: Text, widget: markdown }
+                  - *f_btn_label
+                  - *f_btn_link
+                  - { name: image, label: Photo, widget: image, required: false }
+                  - name: stats
+                    label: Numbers
+                    widget: list
+                    required: false
+                    summary: "{{fields.number}} {{fields.label}}"
+                    fields:
+                      - &f_icon { name: icon, label: Icon, widget: select, options: [bed, guests, star, calendar, heart, sun, wave, food, wifi, car], default: star }
+                      - { name: number, label: Number, widget: string }
+                      - { name: label, label: Label, widget: string }
+              - name: rooms
+                label: Rooms
+                widget: object
+                summary: "Rooms – {{fields.heading}}"
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
+                  - name: items
+                    label: Rooms
+                    label_singular: room
+                    widget: list
+                    summary: "{{fields.name}}"
+                    fields:
+                      - { name: name, label: Room name, widget: string }
+                      - { name: description, label: Short description, widget: string }
+                      - { name: image, label: Photo, widget: image }
+                      - { name: price, label: Price (optional), widget: string, required: false }
+              - name: experience
+                label: Experience (photo or video + text + sightseeing list)
+                widget: object
+                summary: "Experience – {{fields.heading}}"
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
+                  - { name: text, label: Text, widget: markdown }
+                  - *f_btn_label
+                  - *f_btn_link
+                  - &f_media_type
+                    name: media_type
+                    label: Show a photo or a video?
+                    widget: select
+                    default: image
+                    options:
+                      - { label: Photo, value: image }
+                      - { label: Video I upload (plays silently on loop), value: video }
+                      - { label: YouTube video, value: youtube }
+                  - { name: image, label: Photo (also shown while the video loads), widget: image, required: false }
+                  - &f_video { name: video, label: Video file, widget: file, required: false, accept: "video/mp4,video/webm,video/quicktime", hint: "MP4 works best. Keep it short (10–30 seconds) and under 50 MB; GitHub cannot store files over 100 MB. For longer videos upload to YouTube and use the YouTube option." }
+                  - &f_youtube { name: youtube, label: YouTube link, widget: string, required: false, hint: "e.g. https://www.youtube.com/watch?v=xxxxxxxxxxx" }
+                  - { name: sightseeing_heading, label: Side list heading, widget: string, required: false }
+                  - { name: sightseeing, label: Side list items, widget: list, required: false, field: { name: place, label: Item, widget: string } }
+              - name: gallery
+                label: Photo gallery
+                widget: object
+                summary: "Gallery – {{fields.heading}}"
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
+                  - { name: intro, label: Intro text, widget: markdown, required: false }
+                  - name: images
+                    label: Photos
+                    label_singular: photo
+                    widget: list
+                    summary: "{{fields.caption}}"
+                    hint: "5 or 6 photos look best (5 = one large photo + 4 small, 6 = two rows of three). Photos open full screen when clicked. Large photos are resized to HD automatically when uploaded."
+                    fields:
+                      - { name: image, label: Photo, widget: image }
+                      - { name: caption, label: Caption, widget: string, required: false }
+              - name: cuisine
+                label: Food / feature (text + round photo)
+                widget: object
+                summary: "Feature – {{fields.heading}}"
+                hint: Placed directly before or after a "Plan your stay" section, the two sit side by side.
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
+                  - { name: text, label: Text, widget: markdown }
+                  - *f_btn_label
+                  - *f_btn_link
+                  - { name: image, label: Photo, widget: image, required: false }
+              - name: plan
+                label: Plan your stay (phones, WhatsApp, follow us)
+                widget: object
+                summary: "Plan your stay – {{fields.heading}}"
+                hint: Phone numbers, WhatsApp and social links are edited in Site settings.
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - { name: heading, label: Heading (script), widget: string, required: false }
+                  - { name: whatsapp_label, label: WhatsApp button text, widget: string, required: false }
+                  - { name: follow_heading, label: Follow us heading, widget: string, required: false }
+              # ---------- general sections ----------
+              - name: banner
+                label: Page banner (title + photo)
+                widget: object
+                summary: "Banner – {{fields.heading}}"
+                fields:
+                  - *f_show
+                  - *f_anchor
                   - { name: heading, label: Title, widget: string }
                   - { name: subheading, label: Subtitle, widget: string, required: false }
                   - { name: image, label: Photo, widget: image, required: false }
+              - name: video
+                label: Video
+                widget: object
+                summary: "Video – {{fields.heading}}"
+                fields:
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
+                  - { name: intro, label: Intro text, widget: markdown, required: false }
+                  - name: media_type
+                    label: Video source
+                    widget: select
+                    default: video
+                    options:
+                      - { label: Video I upload, value: video }
+                      - { label: YouTube video, value: youtube }
+                  - *f_video
+                  - *f_youtube
+                  - { name: poster, label: Cover photo (optional), widget: image, required: false }
+                  - { name: autoplay, label: "Play automatically (silent, on loop)", widget: boolean, default: false }
               - name: text
                 label: Text
                 widget: object
-                summary: "Text: {{fields.heading}}"
+                summary: "Text – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - { name: text, label: Text, widget: markdown }
               - name: text_image
                 label: Text with photo
                 widget: object
-                summary: "Text + photo: {{fields.heading}}"
+                summary: "Text + photo – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - { name: text, label: Text, widget: markdown }
                   - { name: image, label: Photo, widget: image, required: false }
                   - { name: image_position, label: Photo side, widget: select, options: [right, left], default: right }
-                  - { name: button_label, label: Button text, widget: string, required: false }
-                  - { name: button_link, label: Button link, widget: string, required: false }
+                  - *f_btn_label
+                  - *f_btn_link
               - name: stats
                 label: Numbers
                 widget: object
-                summary: "Numbers: {{fields.heading}}"
+                summary: "Numbers – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - name: items
                     label: Numbers
                     widget: list
                     summary: "{{fields.number}} {{fields.label}}"
                     fields:
-                      - *icon_field
+                      - *f_icon
                       - { name: number, label: Number, widget: string }
                       - { name: label, label: Label, widget: string }
               - name: cards
                 label: Cards (photo + title + text)
                 widget: object
-                summary: "Cards: {{fields.heading}}"
+                summary: "Cards – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - { name: intro, label: Intro text, widget: markdown, required: false }
                   - name: items
                     label: Cards
@@ -222,26 +312,14 @@ collections:
                       - { name: title, label: Title, widget: string }
                       - { name: text, label: Text, widget: markdown, required: false }
                       - { name: link, label: Link (optional), widget: string, required: false }
-              - name: gallery
-                label: Photo gallery
-                widget: object
-                summary: "Gallery: {{fields.heading}}"
-                fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
-                  - name: images
-                    label: Photos
-                    label_singular: photo
-                    widget: list
-                    summary: "{{fields.caption}}"
-                    fields:
-                      - { name: image, label: Photo, widget: image }
-                      - { name: caption, label: Caption, widget: string, required: false }
               - name: events
                 label: Events list
                 widget: object
-                summary: "Events: {{fields.heading}}"
+                summary: "Events – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - { name: intro, label: Intro text, widget: markdown, required: false }
                   - { name: show_past, label: Also show past events, widget: boolean, default: true }
                   - name: items
@@ -261,25 +339,31 @@ collections:
               - name: checklist
                 label: Tick list
                 widget: object
-                summary: "List: {{fields.heading}}"
+                summary: "List – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - { name: items, label: Items, widget: list, field: { name: item, label: Item, widget: string } }
               - name: cta
                 label: Call to action box
                 widget: object
-                summary: "Call to action: {{fields.heading}}"
+                summary: "Call to action – {{fields.heading}}"
                 fields:
+                  - *f_show
+                  - *f_anchor
                   - { name: heading, label: Heading (script), widget: string }
                   - { name: text, label: Text, widget: markdown, required: false }
-                  - { name: button_label, label: Button text, widget: string, required: false }
-                  - { name: button_link, label: Button link, widget: string, required: false }
+                  - *f_btn_label
+                  - *f_btn_link
               - name: contact
                 label: Contact details + map
                 widget: object
-                summary: "Contact: {{fields.heading}}"
+                summary: "Contact – {{fields.heading}}"
                 fields:
-                  - { name: heading, label: Heading, widget: string, required: false }
+                  - *f_show
+                  - *f_anchor
+                  - *f_heading
                   - { name: show_map, label: Show Google map, widget: boolean, default: true }
 
   # ================================================================
@@ -308,4 +392,5 @@ collections:
         label: Sections
         label_singular: section
         widget: list
+        hint: Drag to reorder. Click a section to edit or rename it; delete or hide sections you don't need.
         types: *blocks
